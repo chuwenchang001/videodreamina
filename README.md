@@ -102,6 +102,7 @@ npm run worker     # worker(独立进程,建议用 pm2 / systemd / 容器守护)
 | `STITCH_API_*` | 不拼接,保留各分段视频,成片取第一段 |
 | `SUBTITLE_API_BASE` | 跳过烧字,保留无字幕成片(除非 `SUBTITLE_BURN_REQUIRED=true`) |
 | `RESEND_API_KEY` | 验证码只打印到日志 |
+| `NEXT_PUBLIC_ASSET_BASE` | 落地页 showcase 显示内置占位图(仓库不含样例素材) |
 | Stripe 两项 | 订阅/结账入口整体关闭 |
 | 支付宝 / 微信各项 | 对应支付方式不显示 |
 

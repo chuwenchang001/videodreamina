@@ -19,19 +19,9 @@ import BrandMark from "../_components/BrandMark";
 import PartnerNavLink from "../_components/PartnerNavLink";
 import WhyIcon from "../_components/WhyIcon";
 
-const TOS = "https://video-victor.tos-ap-southeast-1.bytepluses.com/VideDreamina";
-
-// showcase 样例(沿用主站首页同一批素材):每组「原始产品 → 生成的广告」
-const VIDEO_SAMPLES = [
-  { product: `${TOS}/Melissa%20Shoes.jpg`, ad: `${TOS}/ads%20image-bedsheet` },
-  { product: `${TOS}/bedsheet`, ad: `${TOS}/ads%20video-bedsheet` },
-  { product: `${TOS}/vaccum`, ad: `${TOS}/ads%20video-vaccum` },
-];
-const IMAGE_SAMPLES = [
-  { product: `${TOS}/Melissa%20Shoes.jpg`, ad: `${TOS}/7b4640db-e6b6-4078-acae-ac742692a4d6.png` },
-  { product: `${TOS}/bedsheet`, ad: `${TOS}/ads%20image-water%20cup` },
-  { product: `${TOS}/vaccum`, ad: `${TOS}/ads%20image-vacuum` },
-];
+// showcase 样例(沿用主站首页同一批素材)。素材地址走 NEXT_PUBLIC_ASSET_BASE,
+// 未配置则用内置占位图 —— 详见 app/_home/samples.ts。
+import { VIDEO_SAMPLES, IMAGE_SAMPLES, FLOW, PLACEHOLDER } from "./samples";
 
 const WHY = [
   { name: "model", tk: "home.why.aiModelPhotos" },
@@ -41,13 +31,6 @@ const WHY = [
   { name: "platform", tk: "home.why.multiPlatform" },
   { name: "publish", tk: "home.why.directPublishing" },
 ];
-
-// Hero 右侧流程演示:同一件产品贯穿「产品图 → AI → 广告图 → 广告视频」。
-const FLOW = {
-  product: `${TOS}/vaccum`,
-  adImage: `${TOS}/ads%20image-vacuum`,
-  adVideo: `${TOS}/ads%20video-vaccum`,
-};
 
 // "Optimized for" 平台行(图标取自 public/brands)
 const OPTIMIZED = [
@@ -368,7 +351,7 @@ export default function AdsHome() {
               <span className="ah-flow-arrow" aria-hidden="true">→</span>
 
               <figure className="ah-flow-cell">
-                <video src={FLOW.adVideo} muted loop autoPlay playsInline preload="metadata" />
+                <video src={FLOW.adVideo} poster={PLACEHOLDER} muted loop autoPlay playsInline preload="metadata" />
                 <span className="ah-flow-play" aria-hidden="true">▶</span>
               </figure>
             </div>
@@ -443,7 +426,7 @@ export default function AdsHome() {
               <figure
                 className="ah-pair-media"
                 onClick={() =>
-                  setLightbox(tab === "video" ? { type: "video", src: s.ad } : { type: "image", src: s.ad })
+                  s.ad && setLightbox({ type: tab === "video" ? "video" : "image", src: s.ad })
                 }
               >
                 <span className="ah-pair-tag accent">
@@ -451,7 +434,7 @@ export default function AdsHome() {
                 </span>
                 {tab === "video" ? (
                   <>
-                    <video src={s.ad} muted loop autoPlay playsInline preload="metadata" />
+                    <video src={s.ad} poster={PLACEHOLDER} muted loop autoPlay playsInline preload="metadata" />
                     <span className="ah-pair-play" aria-hidden="true">▶</span>
                   </>
                 ) : (

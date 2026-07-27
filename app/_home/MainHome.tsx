@@ -28,17 +28,8 @@ const LANGS = [
 // Target Platform 列表按当前 market 过滤(见组件内 platformsForMarket)。
 
 // showcase 样例:每组「原始产品 → 生成的广告」。视频 tab 的 ad 是 mp4,图片 tab 是 png。
-const TOS = "https://video-victor.tos-ap-southeast-1.bytepluses.com/VideDreamina";
-const VIDEO_SAMPLES = [
-  { product: `${TOS}/Melissa%20Shoes.jpg`, ad: `${TOS}/ads%20image-bedsheet` },
-  { product: `${TOS}/bedsheet`, ad: `${TOS}/ads%20video-bedsheet` },
-  { product: `${TOS}/vaccum`, ad: `${TOS}/ads%20video-vaccum` },
-];
-const IMAGE_SAMPLES = [
-  { product: `${TOS}/Melissa%20Shoes.jpg`, ad: `${TOS}/7b4640db-e6b6-4078-acae-ac742692a4d6.png` },
-  { product: `${TOS}/bedsheet`, ad: `${TOS}/ads%20image-water%20cup` },
-  { product: `${TOS}/vaccum`, ad: `${TOS}/ads%20image-vacuum` },
-];
+// 素材地址走 NEXT_PUBLIC_ASSET_BASE,未配置则用内置占位图 —— 详见 app/_home/samples.ts。
+import { VIDEO_SAMPLES, IMAGE_SAMPLES, PLACEHOLDER } from "./samples";
 
 const WHY = [
   { name: "model", tk: "home.why.aiModelPhotos" },
@@ -430,14 +421,14 @@ export default function MainHome() {
               <div className="lp-pair-arrow"><span className="ai">AI</span><span className="arr">→</span></div>
               <figure
                 className="lp-pair-media lp-clickable"
-                onClick={() => setLightbox(tab === "video" ? { type: "video", src: s.ad } : { type: "image", src: s.ad })}
+                onClick={() => s.ad && setLightbox({ type: tab === "video" ? "video" : "image", src: s.ad })}
               >
                 <span className="lp-pair-tag accent">
                   {tab === "video" ? t("home.showcase.adsVideo") : t("home.showcase.adsImage")}
                 </span>
                 {tab === "video" ? (
                   <>
-                    <video src={s.ad} muted loop autoPlay playsInline preload="metadata" />
+                    <video src={s.ad} poster={PLACEHOLDER} muted loop autoPlay playsInline preload="metadata" />
                     <span className="lp-pair-play" aria-hidden="true">▶</span>
                   </>
                 ) : (
