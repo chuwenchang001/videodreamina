@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "description": "④ Cultural / Regional KB — color symbolism, taboos, modesty norms and script needs per market. Feeds Audience Understanding → Prompt Orchestration.",
+  "_fields": {
+    "regions.<region>.color_symbolism": "{ <color>: <meaning> } — positive/negative cultural associations",
+    "regions.<region>.taboos": "array of visual/content elements to avoid",
+    "regions.<region>.modesty_norms": "string guidance on people/clothing depiction",
+    "regions.<region>.scripts": "array of writing systems for on-image text",
+    "regions.<region>.promotion_sensitivity": "low | medium | high — how promo-heavy visuals are received",
+    "regions.<region>.notes": "free-form extra guidance"
+  },
+  "regions": {
+    "sea": {
+      "color_symbolism": { "red": "luck_prosperity", "white": "can_imply_mourning_in_some_markets" },
+      "taboos": ["disrespectful_use_of_religious_symbols"],
+      "modesty_norms": "moderate; avoid overly revealing imagery in Muslim-majority markets",
+      "scripts": ["latin", "thai", "vietnamese", "jawi"],
+      "promotion_sensitivity": "high",
+      "notes": "High saturation and visible discounts perform well."
+    }
+  }
+}

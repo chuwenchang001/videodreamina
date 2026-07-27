@@ -1,0 +1,868 @@
+{
+  "version": "1.0",
+  "description": "Creative Taxonomy for AI E-commerce Ad Image Generation",
+  "platforms": {
+    "tiktok": {
+      "style_traits": [
+        "ugc_feeling",
+        "fast_attention_hook",
+        "high_emotion",
+        "bold_text_overlay",
+        "messy_realism",
+        "native_mobile_content"
+      ],
+      "preferred_ratios": ["9:16"],
+      "visual_density": "medium_high",
+      "cta_style": [
+        "shop_now",
+        "limited_offer",
+        "viral_trending",
+        "before_after"
+      ]
+    },
+    "instagram": {
+      "style_traits": [
+        "premium_aesthetic",
+        "clean_composition",
+        "editorial_style",
+        "aspirational_lifestyle",
+        "luxury_feeling"
+      ],
+      "preferred_ratios": ["4:5", "1:1"],
+      "visual_density": "medium",
+      "cta_style": [
+        "discover_more",
+        "elevate_your_lifestyle",
+        "minimal_branding"
+      ]
+    },
+    "facebook": {
+      "style_traits": [
+        "direct_response",
+        "benefit_driven",
+        "family_safe",
+        "high_readability"
+      ],
+      "preferred_ratios": ["1:1", "4:5"],
+      "visual_density": "high",
+      "cta_style": [
+        "buy_now",
+        "limited_discount",
+        "social_proof"
+      ]
+    },
+    "amazon": {
+      "style_traits": [
+        "clean_white_background",
+        "feature_highlighting",
+        "technical_clarity",
+        "high_information_density"
+      ],
+      "preferred_ratios": ["1:1"],
+      "visual_density": "high",
+      "cta_style": [
+        "feature_explanation",
+        "comparison",
+        "specification_focus"
+      ]
+    },
+    "shopee": {
+      "style_traits": [
+        "strong_discount_visual",
+        "promotion_heavy",
+        "bright_colors",
+        "high_information_density",
+        "price_focus"
+      ],
+      "preferred_ratios": ["1:1", "9:16"],
+      "visual_density": "very_high",
+      "cta_style": [
+        "flash_sale",
+        "voucher",
+        "free_shipping",
+        "buy_1_get_1"
+      ]
+    },
+    "lazada": {
+      "style_traits": [
+        "strong_discount_visual",
+        "promotion_heavy",
+        "bright_colors",
+        "high_information_density",
+        "trust_badge"
+      ],
+      "preferred_ratios": ["1:1", "9:16"],
+      "visual_density": "very_high",
+      "cta_style": [
+        "flash_sale",
+        "voucher",
+        "free_shipping",
+        "official_store"
+      ]
+    },
+    "youtube": {
+      "style_traits": [
+        "thumbnail_clarity",
+        "high_contrast",
+        "curiosity_hook",
+        "face_and_expression",
+        "bold_title_text"
+      ],
+      "preferred_ratios": ["16:9", "9:16"],
+      "visual_density": "medium",
+      "cta_style": [
+        "watch_now",
+        "learn_how",
+        "see_review",
+        "subscribe"
+      ]
+    },
+    "douyin": {
+      "style_traits": [
+        "ugc_feeling",
+        "fast_attention_hook",
+        "high_emotion",
+        "bold_text_overlay",
+        "native_mobile_content",
+        "interest_ecommerce"
+      ],
+      "preferred_ratios": ["9:16"],
+      "visual_density": "medium_high",
+      "cta_style": [
+        "shop_now",
+        "limited_offer",
+        "flash_sale",
+        "before_after"
+      ]
+    },
+    "kuaishou": {
+      "style_traits": [
+        "down_to_earth",
+        "trust_persona",
+        "real_life_feeling",
+        "direct_benefit",
+        "low_gloss"
+      ],
+      "preferred_ratios": ["9:16"],
+      "visual_density": "medium_high",
+      "cta_style": [
+        "real_deal",
+        "fan_price",
+        "limited_offer",
+        "shop_now"
+      ]
+    },
+    "shipinhao": {
+      "style_traits": [
+        "trust_and_reputation",
+        "value_or_emotion",
+        "share_worthy",
+        "moderately_polished",
+        "brand_endorsement"
+      ],
+      "preferred_ratios": ["9:16", "1:1"],
+      "visual_density": "medium",
+      "cta_style": [
+        "learn_more",
+        "official_account",
+        "social_proof",
+        "limited_offer"
+      ]
+    },
+    "xiaohongshu": {
+      "style_traits": [
+        "first_person_authentic",
+        "note_aesthetic",
+        "clean_bright",
+        "lifestyle_curation",
+        "keyword_friendly"
+      ],
+      "preferred_ratios": ["3:4", "1:1"],
+      "visual_density": "medium",
+      "cta_style": [
+        "save_this",
+        "must_have",
+        "real_review",
+        "check_keywords"
+      ]
+    }
+  },
+  "creative_angles": {
+    "problem_solution": {
+      "description": "Show user pain point then product solving it",
+      "best_for": [
+        "cleaning",
+        "beauty",
+        "health",
+        "kitchen",
+        "pet_products"
+      ],
+      "emotion_triggers": [
+        "relief",
+        "satisfaction",
+        "transformation"
+      ],
+      "visual_patterns": [
+        "split_screen",
+        "before_after",
+        "mess_vs_clean"
+      ]
+    },
+    "aspirational_lifestyle": {
+      "description": "Associate product with dream lifestyle",
+      "best_for": [
+        "fashion",
+        "luxury",
+        "travel",
+        "home_decor"
+      ],
+      "emotion_triggers": [
+        "status",
+        "desire",
+        "envy"
+      ],
+      "visual_patterns": [
+        "luxury_environment",
+        "golden_hour",
+        "minimalism"
+      ]
+    },
+    "social_proof": {
+      "description": "Show popularity and trust",
+      "best_for": [
+        "beauty",
+        "gadgets",
+        "supplements"
+      ],
+      "emotion_triggers": [
+        "trust",
+        "fear_of_missing_out"
+      ],
+      "visual_patterns": [
+        "ugc_review",
+        "rating_overlay",
+        "viral_layout"
+      ]
+    },
+    "product_focus": {
+      "description": "Highlight product craftsmanship and details",
+      "best_for": [
+        "luxury",
+        "electronics",
+        "watches",
+        "jewelry"
+      ],
+      "emotion_triggers": [
+        "admiration",
+        "premium_quality"
+      ],
+      "visual_patterns": [
+        "macro_shot",
+        "dramatic_lighting",
+        "floating_product"
+      ]
+    },
+    "discount_urgency": {
+      "description": "Drive immediate conversion through urgency",
+      "best_for": [
+        "marketplace",
+        "fast_moving_goods",
+        "flash_sale"
+      ],
+      "emotion_triggers": [
+        "urgency",
+        "fear_of_missing_out"
+      ],
+      "visual_patterns": [
+        "countdown",
+        "red_price_tag",
+        "bold_discount_text"
+      ]
+    },
+    "comparison_superiority": {
+      "description": "Compare against competitor or old solution",
+      "best_for": [
+        "cleaning_tools",
+        "gadgets",
+        "beauty"
+      ],
+      "emotion_triggers": [
+        "confidence",
+        "logic"
+      ],
+      "visual_patterns": [
+        "side_by_side",
+        "vs_layout",
+        "performance_chart"
+      ]
+    },
+    "emotional_storytelling": {
+      "description": "Create emotional resonance",
+      "best_for": [
+        "family_products",
+        "pets",
+        "wellness"
+      ],
+      "emotion_triggers": [
+        "love",
+        "warmth",
+        "belonging"
+      ],
+      "visual_patterns": [
+        "human_connection",
+        "warm_lighting",
+        "candid_moments"
+      ]
+    },
+    "viral_hook": {
+      "description": "Attention-grabbing social media style",
+      "best_for": [
+        "tiktok_products",
+        "gadgets",
+        "beauty"
+      ],
+      "emotion_triggers": [
+        "curiosity",
+        "shock",
+        "surprise"
+      ],
+      "visual_patterns": [
+        "extreme_closeup",
+        "bold_text",
+        "unexpected_visual"
+      ]
+    },
+    "before_after": {
+      "description": "Show a visible transformation from before to after using the product",
+      "best_for": [
+        "beauty",
+        "skincare",
+        "cleaning",
+        "fitness"
+      ],
+      "emotion_triggers": [
+        "transformation",
+        "satisfaction",
+        "proof"
+      ],
+      "visual_patterns": [
+        "split_screen",
+        "side_by_side",
+        "progress_reveal"
+      ]
+    },
+    "ugc_reaction": {
+      "description": "Authentic user reaction and testimonial in native social style",
+      "best_for": [
+        "beauty",
+        "gadgets",
+        "food"
+      ],
+      "emotion_triggers": [
+        "trust",
+        "relatability",
+        "authenticity"
+      ],
+      "visual_patterns": [
+        "selfie_angle",
+        "candid_expression",
+        "phone_screen_overlay"
+      ]
+    },
+    "ingredient_focus": {
+      "description": "Highlight key ingredients or materials and their efficacy",
+      "best_for": [
+        "beauty",
+        "skincare",
+        "supplements",
+        "food"
+      ],
+      "emotion_triggers": [
+        "confidence",
+        "trust",
+        "premium_quality"
+      ],
+      "visual_patterns": [
+        "ingredient_splash",
+        "macro_shot",
+        "texture_closeup"
+      ]
+    },
+    "luxury_vanity": {
+      "description": "Stage the product in an aspirational premium vanity setting",
+      "best_for": [
+        "beauty",
+        "skincare",
+        "fragrance",
+        "jewelry"
+      ],
+      "emotion_triggers": [
+        "status",
+        "desire",
+        "indulgence"
+      ],
+      "visual_patterns": [
+        "premium_bathroom",
+        "gold_accents",
+        "soft_glow"
+      ]
+    },
+    "closeup_texture": {
+      "description": "Extreme close-up emphasizing surface texture and sensory detail",
+      "best_for": [
+        "beauty",
+        "food",
+        "fashion"
+      ],
+      "emotion_triggers": [
+        "sensory_appeal",
+        "admiration",
+        "craving"
+      ],
+      "visual_patterns": [
+        "macro_shot",
+        "texture_closeup",
+        "dramatic_lighting"
+      ]
+    },
+    "street_style": {
+      "description": "Capture the product in an urban, candid streetwear context",
+      "best_for": [
+        "fashion",
+        "footwear",
+        "accessories"
+      ],
+      "emotion_triggers": [
+        "coolness",
+        "self_expression",
+        "trendiness"
+      ],
+      "visual_patterns": [
+        "urban_background",
+        "candid_motion",
+        "natural_light"
+      ]
+    },
+    "minimal_editorial": {
+      "description": "Clean magazine-style editorial composition with negative space",
+      "best_for": [
+        "fashion",
+        "luxury",
+        "accessories"
+      ],
+      "emotion_triggers": [
+        "sophistication",
+        "aspiration",
+        "calm"
+      ],
+      "visual_patterns": [
+        "negative_space",
+        "editorial_contrast",
+        "minimalism"
+      ]
+    },
+    "future_lifestyle": {
+      "description": "Place the product in a forward-looking, tech-enabled lifestyle",
+      "best_for": [
+        "electronics",
+        "gadgets",
+        "smart_home"
+      ],
+      "emotion_triggers": [
+        "aspiration",
+        "innovation",
+        "status"
+      ],
+      "visual_patterns": [
+        "clean_background",
+        "glow_effect",
+        "futuristic_setting"
+      ]
+    },
+    "warm_lifestyle": {
+      "description": "Show the product in a cozy, lived-in home moment",
+      "best_for": [
+        "home_living",
+        "home_decor",
+        "wellness"
+      ],
+      "emotion_triggers": [
+        "comfort",
+        "warmth",
+        "belonging"
+      ],
+      "visual_patterns": [
+        "cozy_room",
+        "warm_sunlight",
+        "candid_moments"
+      ]
+    },
+    "family_comfort": {
+      "description": "Associate the product with family wellbeing and a safe home",
+      "best_for": [
+        "home_living",
+        "family_products",
+        "baby"
+      ],
+      "emotion_triggers": [
+        "safety",
+        "comfort",
+        "family_happiness"
+      ],
+      "visual_patterns": [
+        "happy_family",
+        "clean_space",
+        "warm_home_light"
+      ]
+    },
+    "transformation": {
+      "description": "Show body or life transformation enabled by the product",
+      "best_for": [
+        "fitness",
+        "supplements",
+        "wellness"
+      ],
+      "emotion_triggers": [
+        "motivation",
+        "aspiration",
+        "pride"
+      ],
+      "visual_patterns": [
+        "before_after",
+        "progress_reveal",
+        "muscle_definition"
+      ]
+    },
+    "performance": {
+      "description": "Emphasize peak performance, power, and capability",
+      "best_for": [
+        "fitness",
+        "sportswear",
+        "electronics"
+      ],
+      "emotion_triggers": [
+        "energy",
+        "confidence",
+        "ambition"
+      ],
+      "visual_patterns": [
+        "action_motion",
+        "hard_light",
+        "dynamic_pose"
+      ]
+    },
+    "discipline": {
+      "description": "Convey routine, dedication, and self-improvement",
+      "best_for": [
+        "fitness",
+        "wellness",
+        "productivity"
+      ],
+      "emotion_triggers": [
+        "determination",
+        "focus",
+        "self_respect"
+      ],
+      "visual_patterns": [
+        "early_morning_scene",
+        "minimal_design",
+        "high_contrast"
+      ]
+    },
+    "appetite_trigger": {
+      "description": "Maximize crave-ability with mouth-watering food presentation",
+      "best_for": [
+        "food_beverage",
+        "snacks",
+        "restaurants"
+      ],
+      "emotion_triggers": [
+        "craving",
+        "indulgence",
+        "satisfaction"
+      ],
+      "visual_patterns": [
+        "steam",
+        "melting_texture",
+        "macro_food"
+      ]
+    },
+    "social_moment": {
+      "description": "Show the product shared in a joyful social gathering",
+      "best_for": [
+        "food_beverage",
+        "lifestyle",
+        "beverages"
+      ],
+      "emotion_triggers": [
+        "belonging",
+        "joy",
+        "connection"
+      ],
+      "visual_patterns": [
+        "group_table",
+        "warm_food_light",
+        "candid_moments"
+      ]
+    }
+  },
+  "product_categories": {
+    "beauty_skincare": {
+      "recommended_angles": [
+        "before_after",
+        "ugc_reaction",
+        "ingredient_focus",
+        "luxury_vanity",
+        "closeup_texture"
+      ],
+      "preferred_lighting": [
+        "soft_diffused",
+        "golden_glow"
+      ],
+      "preferred_colors": [
+        "beige",
+        "white",
+        "gold",
+        "soft_pink"
+      ],
+      "visual_keywords": [
+        "clean_skin",
+        "water_drops",
+        "glass_texture",
+        "premium_bathroom"
+      ]
+    },
+    "fashion": {
+      "recommended_angles": [
+        "aspirational_lifestyle",
+        "street_style",
+        "minimal_editorial",
+        "social_proof"
+      ],
+      "preferred_lighting": [
+        "natural_light",
+        "editorial_contrast"
+      ],
+      "preferred_colors": [
+        "neutral",
+        "black",
+        "earth_tones"
+      ],
+      "visual_keywords": [
+        "confident_pose",
+        "urban_background",
+        "motion_blur"
+      ]
+    },
+    "electronics": {
+      "recommended_angles": [
+        "product_focus",
+        "comparison_superiority",
+        "future_lifestyle"
+      ],
+      "preferred_lighting": [
+        "neon_rim_light",
+        "high_contrast"
+      ],
+      "preferred_colors": [
+        "black",
+        "silver",
+        "blue"
+      ],
+      "visual_keywords": [
+        "floating_device",
+        "glow_effect",
+        "clean_background"
+      ]
+    },
+    "home_living": {
+      "recommended_angles": [
+        "warm_lifestyle",
+        "problem_solution",
+        "family_comfort"
+      ],
+      "preferred_lighting": [
+        "warm_sunlight",
+        "soft_home_light"
+      ],
+      "preferred_colors": [
+        "warm_white",
+        "wood",
+        "cream"
+      ],
+      "visual_keywords": [
+        "cozy_room",
+        "clean_space",
+        "happy_family"
+      ]
+    },
+    "fitness": {
+      "recommended_angles": [
+        "transformation",
+        "performance",
+        "discipline"
+      ],
+      "preferred_lighting": [
+        "hard_light",
+        "sweaty_glow"
+      ],
+      "preferred_colors": [
+        "black",
+        "red",
+        "orange"
+      ],
+      "visual_keywords": [
+        "muscle_definition",
+        "action_motion",
+        "gym_environment"
+      ]
+    },
+    "food_beverage": {
+      "recommended_angles": [
+        "appetite_trigger",
+        "closeup_texture",
+        "social_moment"
+      ],
+      "preferred_lighting": [
+        "warm_food_light",
+        "natural_window_light"
+      ],
+      "preferred_colors": [
+        "orange",
+        "red",
+        "brown"
+      ],
+      "visual_keywords": [
+        "steam",
+        "melting_texture",
+        "crispy_surface",
+        "macro_food"
+      ]
+    }
+  },
+  "audience_psychology": {
+    "female_18_24": {
+      "triggers": [
+        "self_expression",
+        "social_identity",
+        "trendiness"
+      ],
+      "visual_preferences": [
+        "vibrant_colors",
+        "social_media_style",
+        "ugc"
+      ]
+    },
+    "female_25_34": {
+      "triggers": [
+        "self_reward",
+        "beauty_upgrade",
+        "efficiency"
+      ],
+      "visual_preferences": [
+        "premium_clean",
+        "aspirational_lifestyle"
+      ]
+    },
+    "male_25_40": {
+      "triggers": [
+        "performance",
+        "status",
+        "logic"
+      ],
+      "visual_preferences": [
+        "dark_contrast",
+        "minimal_design",
+        "technical_visual"
+      ]
+    },
+    "parents": {
+      "triggers": [
+        "safety",
+        "comfort",
+        "family_happiness"
+      ],
+      "visual_preferences": [
+        "warm_family_scene",
+        "clean_home"
+      ]
+    }
+  },
+  "regional_preferences": {
+    "sea": {
+      "traits": [
+        "high_color_saturation",
+        "promotion_friendly",
+        "high_information_density"
+      ]
+    },
+    "us": {
+      "traits": [
+        "lifestyle_driven",
+        "clean_visual",
+        "brand_storytelling"
+      ]
+    },
+    "japan": {
+      "traits": [
+        "minimalism",
+        "clean_spacing",
+        "soft_tones"
+      ]
+    },
+    "middle_east": {
+      "traits": [
+        "luxury",
+        "gold_elements",
+        "premium_visual"
+      ]
+    }
+  },
+  "image_types": {
+    "hero_image": {
+      "goal": "Main attention grabbing image",
+      "importance": "highest"
+    },
+    "benefit_image": {
+      "goal": "Explain product benefits",
+      "importance": "high"
+    },
+    "social_proof_image": {
+      "goal": "Build trust and popularity",
+      "importance": "medium"
+    },
+    "comparison_image": {
+      "goal": "Show superiority",
+      "importance": "high"
+    },
+    "promotion_image": {
+      "goal": "Drive immediate conversion",
+      "importance": "high"
+    }
+  },
+  "generation_rules": {
+    "text_overlay_density": {
+      "tiktok": "medium",
+      "instagram": "low",
+      "facebook": "high",
+      "shopee": "very_high",
+      "lazada": "very_high",
+      "youtube": "medium",
+      "amazon": "high",
+      "douyin": "medium",
+      "kuaishou": "medium",
+      "shipinhao": "low",
+      "xiaohongshu": "low"
+    },
+    "human_presence": {
+      "beauty": "high",
+      "electronics": "medium",
+      "luxury": "low",
+      "food": "medium"
+    },
+    "background_complexity": {
+      "premium": "minimal",
+      "mass_market": "high_energy"
+    }
+  }
+}

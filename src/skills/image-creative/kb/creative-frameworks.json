@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "description": "⑦ Creative Frameworks KB — copywriting/visual frameworks (AIDA, PAS, FAB, BAB). Feeds Creative Strategy Engine.",
+  "_fields": {
+    "frameworks.<id>.full_name": "expanded name",
+    "frameworks.<id>.stages": "ordered array of stage keys",
+    "frameworks.<id>.visual_mapping": "{ <stage>: how to express that stage visually }",
+    "frameworks.<id>.best_for": "array of objectives/categories this framework suits"
+  },
+  "frameworks": {
+    "AIDA": {
+      "full_name": "Attention, Interest, Desire, Action",
+      "stages": ["attention", "interest", "desire", "action"],
+      "visual_mapping": {
+        "attention": "bold_hero_visual",
+        "interest": "benefit_closeup",
+        "desire": "aspirational_context",
+        "action": "cta_overlay"
+      },
+      "best_for": ["conversion", "marketplace", "social_ads"]
+    }
+  }
+}

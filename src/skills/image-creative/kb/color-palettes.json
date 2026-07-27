@@ -1,0 +1,60 @@
+{
+  "version": "1.1",
+  "description": "⑭ Color Palette KB — reusable palettes mapped to categories, brand tones and regions. Feeds Prompt Orchestration (pickPalette). One palette per product category + premium/neutral fallbacks, aligned with taxonomy.product_categories.preferred_colors.",
+  "_fields": {
+    "palettes[].id": "stable key",
+    "palettes[].name": "human-readable name",
+    "palettes[].hex": "array of hex colors (first = primary)",
+    "palettes[].best_for": "{ categories[], tones[], regions[] }"
+  },
+  "palettes": [
+    {
+      "id": "beauty-blush-cream",
+      "name": "Soft Blush & Cream",
+      "hex": ["#F4E6E1", "#E8B4B8", "#C9A86A", "#FFFFFF"],
+      "best_for": { "categories": ["beauty_skincare"], "tones": ["premium", "aspirational", "trustworthy"], "regions": ["us", "middle_east", "sea"] }
+    },
+    {
+      "id": "fashion-neutral-earth",
+      "name": "Neutral Earth & Black",
+      "hex": ["#D8CFC4", "#2B2B2B", "#8A7560", "#FFFFFF"],
+      "best_for": { "categories": ["fashion"], "tones": ["premium", "aspirational", "minimal"], "regions": ["us", "europe"] }
+    },
+    {
+      "id": "electronics-charcoal-blue",
+      "name": "Tech Charcoal & Blue",
+      "hex": ["#1B1F2A", "#2E6BE6", "#9AA3B2", "#FFFFFF"],
+      "best_for": { "categories": ["electronics"], "tones": ["trustworthy", "premium", "energetic"], "regions": ["us", "sea", "china"] }
+    },
+    {
+      "id": "home-cream-wood",
+      "name": "Warm Cream & Wood",
+      "hex": ["#F3EAD9", "#C8A06A", "#8C6A4A", "#FFFFFF"],
+      "best_for": { "categories": ["home_living"], "tones": ["cozy", "trustworthy", "aspirational"], "regions": ["us", "europe", "china"] }
+    },
+    {
+      "id": "fitness-energy-red",
+      "name": "Bold Black & Energy",
+      "hex": ["#111111", "#E23B2E", "#FF7A1A", "#FFFFFF"],
+      "best_for": { "categories": ["fitness"], "tones": ["energetic", "urgent"], "regions": ["us", "sea"] }
+    },
+    {
+      "id": "food-appetite-warm",
+      "name": "Appetite Warm Orange",
+      "hex": ["#F6A623", "#D7352A", "#7A4A2B", "#FFF6E9"],
+      "best_for": { "categories": ["food_beverage"], "tones": ["energetic", "playful", "cozy"], "regions": ["sea", "china", "us"] }
+    },
+    {
+      "id": "premium-beige-gold",
+      "name": "Premium Beige & Gold",
+      "hex": ["#EFE7DA", "#C9A86A", "#3A3530", "#FFFFFF"],
+      "best_for": { "categories": ["beauty_skincare", "fashion"], "tones": ["premium", "aspirational"], "regions": ["middle_east", "us"] }
+    },
+    {
+      "id": "clean-studio-neutral",
+      "name": "Clean Studio Neutral",
+      "hex": ["#FFFFFF", "#F2F2F2", "#222222", "#9AA0A6"],
+      "best_for": { "categories": [], "tones": ["trustworthy", "clinical", "premium"], "regions": [] }
+    }
+  ]
+}

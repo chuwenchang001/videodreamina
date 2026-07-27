@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "description": "⑮ Model Prompt-Syntax KB — how each image model expects prompts to be written (weighting, params, separators). Feeds Prompt Orchestration.",
+  "_fields": {
+    "models.<model_id>.weighting_syntax": "how to emphasize tokens, e.g. (token:1.3)",
+    "models.<model_id>.supports_negative_prompt": "boolean",
+    "models.<model_id>.param_hints": "{ <param>: description }",
+    "models.<model_id>.separators": "preferred delimiter between prompt clauses",
+    "models.<model_id>.notes": "free-form quirks"
+  },
+  "models": {
+    "PLACEHOLDER_IMAGE_MODEL_ID": {
+      "weighting_syntax": "(token:1.3)",
+      "supports_negative_prompt": true,
+      "param_hints": { "guidance_scale": "higher = stricter prompt adherence", "steps": "quality vs speed" },
+      "separators": ", ",
+      "notes": "Replace with the real image model id and its documented prompt conventions."
+    }
+  }
+}

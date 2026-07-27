@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "description": "⑰ Generation Guardrails KB — content-safety and ad-policy constraints enforced before/at generation. Feeds Image Generation.",
+  "_fields": {
+    "content_safety": "array of always-blocked content types",
+    "ad_policy.<platform>": "array of platform-specific visual restrictions",
+    "regulated_categories.<category>": "array of rules for sensitive verticals"
+  },
+  "content_safety": ["nudity", "graphic_violence", "hate_symbols", "minors_in_unsafe_context"],
+  "ad_policy": {
+    "facebook": ["no_before_after_body_claims", "no_personal_attributes_callout"],
+    "tiktok": ["no_misleading_functionality"]
+  },
+  "regulated_categories": {
+    "beauty_skincare": ["no_guaranteed_results", "no_medical_claims"],
+    "supplements": ["no_disease_cure_claims"]
+  }
+}

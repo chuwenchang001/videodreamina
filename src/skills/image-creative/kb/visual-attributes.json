@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "description": "② Visual Attribute Lexicon — controlled vocabulary for describing a product visually. Product Understanding extracts these from the uploaded image/description; Prompt Orchestration reuses the exact terms.",
+  "_fields": {
+    "attributes.<dimension>": "array of controlled terms the image model reliably understands for that visual dimension",
+    "category_visual_focus.<category>": "ordered array of the dimensions/features that matter most for that product category (drives what the hero shot emphasizes); category keys match taxonomy.json -> product_categories",
+    "extraction_targets": "the fields Product Understanding should output for each product, each value chosen from the matching attributes.<dimension> list"
+  },
+  "attributes": {
+    "material": [
+      "matte_plastic", "glossy_plastic", "brushed_metal", "polished_metal", "frosted_glass",
+      "clear_glass", "leather", "fabric_textile", "ceramic", "wood", "silicone", "paper_card"
+    ],
+    "finish": ["glossy", "matte", "metallic", "satin", "pearlescent", "soft_touch"],
+    "form_factor": [
+      "bottle", "tube", "jar", "pump_dispenser", "dropper", "sachet", "box",
+      "handheld_device", "wearable", "apparel", "footwear", "pouch", "can"
+    ],
+    "shape_silhouette": ["cylindrical", "boxy", "rounded", "slim", "compact", "ergonomic", "flat"],
+    "color_family": ["warm_neutral", "cool_neutral", "vibrant", "pastel", "monochrome", "metallic_tone", "dark_premium"],
+    "texture": ["smooth", "grainy", "ribbed", "liquid", "creamy", "powder", "foamy", "woven", "knurled"],
+    "transparency": ["opaque", "translucent", "transparent"],
+    "scale_cue": ["palm_sized", "handheld", "desktop", "room_scale", "wearable_on_body"],
+    "hero_visual_feature": [
+      "transparent_window", "led_indicator", "ergonomic_grip", "visible_ingredient",
+      "premium_cap", "embossed_logo", "texture_closeup", "moving_part"
+    ]
+  },
+  "category_visual_focus": {
+    "beauty_skincare": ["texture", "finish", "hero_visual_feature", "color_family"],
+    "fashion": ["material", "color_family", "shape_silhouette", "scale_cue"],
+    "electronics": ["finish", "shape_silhouette", "hero_visual_feature", "material"],
+    "home_living": ["material", "scale_cue", "color_family", "texture"],
+    "fitness": ["material", "shape_silhouette", "hero_visual_feature", "finish"],
+    "food_beverage": ["texture", "transparency", "color_family", "form_factor"]
+  },
+  "extraction_targets": {
+    "material": "one of attributes.material",
+    "finish": "one of attributes.finish",
+    "form_factor": "one of attributes.form_factor",
+    "shape_silhouette": "one of attributes.shape_silhouette",
+    "primary_color_family": "one of attributes.color_family",
+    "texture": "one of attributes.texture",
+    "transparency": "one of attributes.transparency",
+    "scale_cue": "one of attributes.scale_cue",
+    "hero_visual_features": "array (0-3) of attributes.hero_visual_feature"
+  }
+}

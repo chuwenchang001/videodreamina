@@ -1,0 +1,39 @@
+{
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "smoke": "tsx src/smoke.ts",
+    "demo:pipeline": "tsx src/demo-pipeline.ts",
+    "skill1": "tsx src/skill1-test.ts",
+    "chain": "tsx src/chain-test.ts",
+    "skill4": "tsx src/skill4-test.ts",
+    "worker": "tsx src/worker.ts",
+    "enqueue": "tsx src/enqueue-demo.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@volcengine/tos-sdk": "^2.9.1",
+    "next": "^15.1.6",
+    "openai": "^6.42.0",
+    "pg-boss": "^10.4.2",
+    "prisma": "^6.19.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "resend": "^6.12.4",
+    "stripe": "^22.2.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright-core": "^1.60.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}

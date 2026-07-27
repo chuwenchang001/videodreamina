@@ -1,0 +1,24 @@
+node_modules
+
+# 环境变量与凭据 —— 绝不入库(.env.example 是模板,例外放行)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+/generated/prisma
+
+# Next.js 构建产物
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# 杂项
+.DS_Store
+*.log

@@ -1,0 +1,570 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── 枚举 ───────────────────────────────────────────────
+
+// 一次 pipeline 执行的整体状态
+enum RunStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+// 单个 Skill 步骤的状态
+enum StepStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+// 四个 Skill,与每个 step 对应
+enum SkillName {
+  PRODUCT_UNDERSTANDING // Skill1 理解商品,给出创意方向
+  CREATIVE // Skill2 广告创意:故事概念/视觉风格/文案方向
+  VIDEO_SCRIPT // Skill3 生成具体视频脚本
+  VIDEO_GENERATION // Skill4 生成视频
+  SUBTITLE_BURN // Skill5 调用外部字幕烧制服务,给成片烧入字幕
+}
+
+// 对象存储产物类型
+enum ArtifactKind {
+  IMAGE
+  VIDEO
+  AUDIO
+  OTHER
+}
+
+// ── 模型 ───────────────────────────────────────────────
+
+// 一个广告创意项目 / campaign
+model Project {
+  id        String   @id @default(cuid())
+  title     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  runs Run[]
+}
+
+// 一次完整的 pipeline 执行(Skill1 → Skill4)
+model Run {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  status        RunStatus @default(PENDING)
+  input         Json? // 用户的初始输入:商品信息、需求、约束等
+  finalVideoUrl String? // 最终视频(对象存储 URL),冗余便于快速读取
+
+  // 归属账号(强制登录后创建的 run 都带 userId;历史匿名 run 为 null)
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // 本次 run 的 Credits 扣费流水(完成后写一条;未产出视频则无)
+  creditTxn       CreditTransaction?
+  // 本次 run 的订阅配额用量(完成后写一条;未产出视频则无)
+  usageEvent      UsageEvent?
+  // 本次 run 产生的分销佣金(若归属伙伴且为付费消耗)
+  commissionEvent CommissionEvent?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  steps     Step[]
+  artifacts Artifact[]
+
+  @@index([projectId])
+  @@index([status])
+  @@index([userId])
+}
+
+// 一个 Skill 调用 = 一个 step。中间过程和结果存在这里。
+model Step {
+  id    String @id @default(cuid())
+  runId String
+  run   Run    @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  skillName SkillName
+  status    StepStatus @default(PENDING)
+
+  input  Json? // 这一步的输入(通常含上一步 output 的引用)
+  output Json? // 这一步的结构化结果 ← Skill 输出落这里
+  error  Json? // 失败原因(message / stack / provider error)
+
+  // 可观测性 & 回溯
+  model         String? // 用了哪个模型,如 claude-opus-4-8
+  promptVersion String? // prompt 版本,便于 A/B 与回溯
+  tokensInput   Int?
+  tokensOutput  Int?
+  costUsd       Decimal? @db.Decimal(10, 6)
+  latencyMs     Int?
+
+  // 防重复执行(尤其是 Skill4 视频生成,贵且慢)
+  idempotencyKey String? @unique
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  startedAt  DateTime?
+  finishedAt DateTime?
+
+  artifacts Artifact[]
+
+  @@index([runId])
+  @@index([runId, skillName])
+  @@index([status])
+}
+
+// 对象存储(TOS)里的大文件产物,数据库只存 key 不存文件本身
+model Artifact {
+  id     String  @id @default(cuid())
+  runId  String
+  run    Run     @relation(fields: [runId], references: [id], onDelete: Cascade)
+  stepId String?
+  step   Step?   @relation(fields: [stepId], references: [id], onDelete: SetNull)
+
+  kind        ArtifactKind
+  tosKey      String // 对象存储 object key
+  contentType String?
+  sizeBytes   Int?
+
+  createdAt DateTime @default(now())
+
+  @@index([runId])
+  @@index([stepId])
+}
+
+// ── 图片广告管线(独立于上面的视频 Run/Step)──────────────────
+
+enum ImageRunStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+enum ImageStepStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+// 图片管线的 5 个 skill
+enum ImageSkillName {
+  PRODUCT_UNDERSTANDING
+  AUDIENCE_UNDERSTANDING
+  CREATIVE_STRATEGY
+  PROMPT_ORCHESTRATION
+  IMAGE_GENERATION
+}
+
+// 一次图片广告生成执行
+model ImageRun {
+  id     String         @id @default(cuid())
+  status ImageRunStatus @default(PENDING)
+  input  Json? // 初始输入(product/features/platform/region/objective/assetCount/...)
+  stage  String? // 当前阶段(冗余,便于轮询)
+  error  String?
+
+  // 归属账号(强制登录后创建的 run 都带 userId;历史匿名 run 为 null)
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // 本次图片 run 的 Credits 扣费流水(完成后写一条;无成图则无)
+  creditTxn       CreditTransaction?
+  // 本次图片 run 的订阅配额用量(完成后写一条;无成图则无)
+  usageEvent      UsageEvent?
+  // 本次图片 run 产生的分销佣金(若归属伙伴且为付费消耗)
+  commissionEvent CommissionEvent?
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  finishedAt DateTime?
+
+  steps  ImageStep[]
+  images GeneratedImage[]
+
+  @@index([status])
+  @@index([userId])
+}
+
+// 一个 skill 调用 = 一个 step,中间产物落这里
+model ImageStep {
+  id    String   @id @default(cuid())
+  runId String
+  run   ImageRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  skillName ImageSkillName
+  status    ImageStepStatus @default(PENDING)
+  input     Json?
+  output    Json? // ← 每个 skill 的结构化结果落这里
+  error     Json?
+
+  model         String?
+  promptVersion String?
+  tokensInput   Int?
+  tokensOutput  Int?
+  costUsd       Decimal? @db.Decimal(10, 6)
+  latencyMs     Int?
+
+  createdAt  DateTime  @default(now())
+  startedAt  DateTime?
+  finishedAt DateTime?
+
+  @@index([runId])
+  @@index([runId, skillName])
+}
+
+// 每张最终成图(TOS URL 落库,便于查询/复盘)
+model GeneratedImage {
+  id    String   @id @default(cuid())
+  runId String
+  run   ImageRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  imageType  String?
+  angle      String?
+  ratio      String?
+  modelId    String?
+  size       String?
+  status     String // ok | error
+  imageUrl   String?
+  sourceUrl  String?
+  templateId String?
+  error      String?
+
+  createdAt DateTime @default(now())
+
+  @@index([runId])
+}
+
+// ── 账号体系 ───────────────────────────────────────────────
+// 自建轻量认证:Google SSO + 邮箱 OTP。会话用签名 JWT cookie(无 Session 表)。
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  image         String?
+  passwordHash  String? // scrypt 哈希(salt$hash);邮箱注册后设置,Google-only 用户可为空
+  emailVerified DateTime? // 邮箱 OTP 验证通过 / Google 已验证邮箱时置位
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // ── 计费(Credits)─────────────────────────────────────────
+  // creditsBalance 余额(可充值;任务完成后扣减,可为负);creditsUsed 累计消耗。
+  // 二者的真相来源是 CreditTransaction 台账,这里是便于快速读取的冗余汇总。
+  creditsBalance Decimal @default(0) @db.Decimal(18, 4)
+  creditsUsed    Decimal @default(0) @db.Decimal(18, 4)
+
+  // ── 免费试用配额(一次性,无订阅时可用)────────────────────
+  // 每个账号赠送一次性免费额度:1 个 15s 视频 + 6 张图片;用完需购买套餐才能继续。
+  freeVideosUsed Int @default(0)
+  freeImagesUsed Int @default(0)
+
+  accounts   Account[]
+  runs       Run[]
+  imageRuns  ImageRun[]
+  creditTxns CreditTransaction[]
+
+  // ── 订阅(Subscription)─────────────────────────────────────
+  // 每个用户最多一条订阅(plan + 当期配额用量),配额闸门的真相来源。
+  subscription Subscription?
+  usageEvents  UsageEvent[]
+
+  // ── Bring Your Own Model(BYOM)─────────────────────────────
+  // byomEnabled:被管理员打标签、允许自带 Seedance 模型;byomModelId:自带的 Seedance 模型 id;
+  // byomApiKey:自带的 API Key(AES-256-GCM 加密存储,只在该账号自己的视频任务里解密使用)。
+  byomEnabled Boolean @default(false)
+  byomModelId String?
+  byomApiKey  String?
+
+  // ── 分销 / 佣金(Partner)────────────────────────────────────
+  // isPartner:是否已开通分销伙伴;referralCode:专属邀请码;
+  // referrerPartnerId:本账号由哪个伙伴推荐而来(注册时锁定,终身归属)。
+  isPartner         Boolean   @default(false)
+  referralCode      String?   @unique
+  referrerPartnerId String?
+  partnerSince      DateTime?
+
+  referrer      User?  @relation("PartnerReferrals", fields: [referrerPartnerId], references: [id], onDelete: SetNull)
+  referredUsers User[] @relation("PartnerReferrals")
+
+  commissionsEarned     CommissionEvent[]     @relation("PartnerCommissions")
+  commissionsAsCustomer CommissionEvent[]     @relation("ReferredCommissions")
+  payouts               Payout[]              @relation("PartnerPayouts")
+  payoutAccount         PartnerPayoutAccount?
+
+  @@index([email])
+  @@index([referrerPartnerId])
+}
+
+// 第三方登录绑定(Google 等)。一个 User 可绑多个 provider。
+model Account {
+  id                String @id @default(cuid())
+  userId            String
+  user              User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider          String // "google"
+  providerAccountId String // 该 provider 内的唯一 id(Google 的 sub)
+
+  createdAt DateTime @default(now())
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+// 邮箱一次性验证码(OTP)。存哈希、限次、设过期;验证通过即标记 consumed。
+model EmailOtp {
+  id         String    @id @default(cuid())
+  email      String
+  codeHash   String // sha256(code + secret),不存明文
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([email])
+}
+
+// ── 计费(Credits)──────────────────────────────────────────────
+// 计费用「Credits」这一虚拟币,与模型成本价(config/pricing.ts)无关:
+// 成本价是给我们看的开销,Credits 是对用户的销售价。两套互不影响。
+
+// 计量单位:目前按「每张图片」「每秒视频」两种销售单价计费。
+enum CreditUnit {
+  IMAGE // 每张图片
+  VIDEO_SECOND // 每秒视频
+}
+
+enum CreditTxnType {
+  DEBIT_USAGE // 任务用量扣减(credits 为负)
+  CREDIT_TOPUP // 充值(credits 为正)
+  SIGNUP_GRANT // 注册赠送(credits 为正)
+  ADJUSTMENT // 人工调整(可正可负)
+}
+
+// 销售价格表:每个计量单位一行(单例),owner 定义的对外 Credits 单价。
+model CreditPrice {
+  unit      CreditUnit @id
+  credits   Decimal    @db.Decimal(18, 4) // 该单位消耗多少 Credits(每张 / 每秒)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+// Credits 台账:每一次余额变动(扣费 / 充值 / 赠送 / 调整)都落一条。
+// 这是账号 Credits 的唯一真相来源;User.creditsBalance/Used 为其冗余汇总。
+// 扣费记录通过 runId / imageRunId 挂到对应的生成任务历史下。
+model CreditTransaction {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type         CreditTxnType
+  credits      Decimal       @db.Decimal(18, 4) // 带符号:扣减为负,充值/赠送为正
+  balanceAfter Decimal       @db.Decimal(18, 4) // 记账后的余额(对账用)
+
+  // 关联生成任务(扣费时二选一;充值/赠送都为空)。@unique 保证一个 run 只扣一次。
+  runId      String?   @unique
+  run        Run?      @relation(fields: [runId], references: [id], onDelete: SetNull)
+  imageRunId String?   @unique
+  imageRun   ImageRun? @relation(fields: [imageRunId], references: [id], onDelete: SetNull)
+
+  // 充值幂等键(如 Stripe checkout session id)。@unique 保证同一笔支付只入账一次,
+  // 即便 webhook 被 Stripe 重发也不会重复加 credits。
+  topUpRef String? @unique
+
+  // 计量明细(便于复盘):数量 + 单位 + 说明 + 任意附加。
+  quantity    Decimal?    @db.Decimal(18, 4) // 张数 / 秒数
+  unit        CreditUnit?
+  description String?
+  metadata    Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([userId, createdAt])
+}
+
+// ── 订阅 / 配额(Subscription)──────────────────────────────────
+// 计费从「Credits 充值扣费」改为「按月订阅 + 配额」:用户订阅一个套餐(Starter/
+// Growth/Pro),每个计费周期内有固定的「广告视频数」「广告图片数」配额。配额在每个
+// 周期(Stripe invoice.paid 续期)重置。套餐目录(价格/配额/功能位)在代码 plans.ts,
+// 这里只存用户当前订阅状态与当期已用量。旧的 Credits 表/列保留但不再写入。
+
+enum SubStatus {
+  ACTIVE // 生效中(在当期内且已付费)
+  PAST_DUE // 续费失败、宽限中
+  CANCELED // 已取消(到期或主动取消后)
+  INCOMPLETE // 首次支付未完成
+}
+
+enum UsageKind {
+  VIDEO // 广告视频(按 15s 折算个数)
+  IMAGE // 广告图片(按成图张数)
+}
+
+// 用户订阅(每用户一行)。plan 是 plans.ts 里的套餐 id;periodStart/End 是当前计费
+// 周期;videosUsed/imagesUsed 是当期已用量(续期清零)。Stripe 字段用于回调对账与
+// 客户门户(改套餐 / 取消)。
+model Subscription {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  plan   String // plans.ts 的套餐 id:starter / growth / pro
+  status SubStatus @default(INCOMPLETE)
+
+  // 当前计费周期(配额作用区间)
+  periodStart DateTime
+  periodEnd   DateTime
+
+  // 当期已用配额(续期时清零)
+  videosUsed Int @default(0)
+  imagesUsed Int @default(0)
+
+  // 到期不再续费(用户在客户门户点了取消;到 periodEnd 后转 CANCELED)
+  cancelAtPeriodEnd Boolean @default(false)
+
+  // Stripe 对账信息
+  stripeCustomerId     String?
+  stripeSubscriptionId String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  usageEvents UsageEvent[]
+
+  @@index([stripeCustomerId])
+}
+
+// 配额用量台账:每次任务完成后落一条(挂到 run / imageRun,@unique 幂等,只计一次)。
+// 既作幂等键,也是账号页「用量明细」的数据源。
+model UsageEvent {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  kind     UsageKind
+  quantity Int // 计入配额的数量:视频个数(ceil(秒/15))/ 图片张数
+
+  // 关联生成任务(二选一)。@unique 保证一个 run 只计一次。
+  runId      String?   @unique
+  run        Run?      @relation(fields: [runId], references: [id], onDelete: SetNull)
+  imageRunId String?   @unique
+  imageRun   ImageRun? @relation(fields: [imageRunId], references: [id], onDelete: SetNull)
+
+  // 计入的订阅与周期(便于复盘:这笔用量算在哪个周期)
+  subscriptionId String?
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  periodStart    DateTime?
+
+  description String?
+  metadata    Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([userId, createdAt])
+}
+
+// ── 分销 / 佣金(Partner)──────────────────────────────────────────
+// 伙伴(User.isPartner)带来的付费客户每生成一个视频/图片,产生固定佣金(视频 $0.20、
+// 图片 $0.01,owner 可在 CommissionConfig 调)。佣金挂在生成事件上、每日结算、打款给伙伴。
+// 仅计「付费订阅配额内」的生成,免费试用不计;无观察期、退款不冲销(消耗已实打实发生)。
+
+enum CommissionKind {
+  VIDEO
+  IMAGE
+}
+
+enum CommissionStatus {
+  PAYABLE // 已产生、可结算
+  PAID // 已打款
+}
+
+enum PayoutStatus {
+  PENDING // 已生成批次,待打款
+  PAID // 已打款
+  FAILED // 打款失败
+}
+
+// owner 配置(单例,固定 id="default")。单价用最小货币单位(¢)。
+model CommissionConfig {
+  id             String   @id @default("default")
+  perVideoMinor  Int      @default(20) // 每个视频佣金:$0.20
+  perImageMinor  Int      @default(1) // 每张图片佣金:$0.01
+  minPayoutMinor Int      @default(2000) // 最低结算额:$20
+  currency       String   @default("usd")
+  updatedAt      DateTime @updatedAt
+}
+
+// 佣金台账:每个计佣的生成事件落一条(runId/imageRunId @unique 幂等)。
+model CommissionEvent {
+  id              String           @id @default(cuid())
+  partnerId       String
+  partner         User             @relation("PartnerCommissions", fields: [partnerId], references: [id], onDelete: Cascade)
+  referredUserId  String
+  referredUser    User             @relation("ReferredCommissions", fields: [referredUserId], references: [id], onDelete: Cascade)
+  kind            CommissionKind
+  count           Int // 视频个数(ceil(秒/15))/ 图片张数
+  commissionMinor Int // count × 对应单价
+  currency        String           @default("usd")
+  status          CommissionStatus @default(PAYABLE)
+
+  // 关联生成任务(二选一,@unique 幂等)
+  runId      String?   @unique
+  run        Run?      @relation(fields: [runId], references: [id], onDelete: SetNull)
+  imageRunId String?   @unique
+  imageRun   ImageRun? @relation(fields: [imageRunId], references: [id], onDelete: SetNull)
+
+  // 归入的结算批次
+  payoutId String?
+  payout   Payout? @relation(fields: [payoutId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([partnerId, status])
+  @@index([partnerId, createdAt])
+  @@index([referredUserId])
+}
+
+// 每日结算批次:把伙伴当日可结算佣金聚合成一笔打款。
+model Payout {
+  id          String       @id @default(cuid())
+  partnerId   String
+  partner     User         @relation("PartnerPayouts", fields: [partnerId], references: [id], onDelete: Cascade)
+  periodDate  DateTime // 结算日
+  amountMinor Int
+  currency    String       @default("usd")
+  method      String? // 打款渠道(manual/wise/payoneer/...)
+  providerRef String? // 流水号 / 备注
+  status      PayoutStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  paidAt      DateTime?
+
+  events CommissionEvent[]
+
+  @@index([partnerId])
+  @@index([status])
+}
+
+// 伙伴收款账户(渠道无关;敏感字段在应用层加密后存)。
+model PartnerPayoutAccount {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  country    String // th / sg / vn / id
+  method     String // wise / payoneer / airwallex / bank ...
+  accountRef String // 账号/邮箱(加密后存)
+  holderName String?
+  status     String   @default("pending") // pending / confirmed
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "description": "⑩ Visual Style Lexicon — controlled vocabulary of styling terms the image model responds to. Prompt Orchestration references these by key, e.g. lighting.golden_hour.",
+  "_fields": {
+    "lexicon.<dimension>": "array of controlled terms for that styling dimension; use the exact strings inside prompt phrases"
+  },
+  "lexicon": {
+    "lighting": [
+      "soft_diffused", "golden_hour", "hard_light", "neon_rim_light", "studio_softbox",
+      "backlit", "warm_food_light", "natural_window_light", "high_key", "low_key", "spotlight"
+    ],
+    "composition": [
+      "rule_of_thirds", "centered_hero", "split_screen", "negative_space", "flat_lay",
+      "diagonal_dynamic", "symmetrical", "vs_layout", "grid_layout", "floating_product"
+    ],
+    "camera": [
+      "macro_shot", "wide_angle", "eye_level", "top_down", "low_angle_heroic",
+      "shallow_depth_of_field", "product_three_quarter", "extreme_closeup"
+    ],
+    "color_grading": ["warm", "cool", "high_contrast", "muted_pastel", "vibrant_saturated", "cinematic_teal_orange", "clean_neutral"],
+    "mood": ["premium", "energetic", "cozy", "clinical", "playful", "aspirational", "trustworthy", "urgent"],
+    "background": [
+      "clean_white_studio", "seamless_gradient", "lifestyle_interior", "outdoor_natural",
+      "abstract_geometric", "textured_surface", "color_block", "blurred_bokeh"
+    ],
+    "render_style": ["photorealistic", "editorial", "ugc_phone_photo", "3d_render", "cinematic", "catalog_clean"],
+    "quality_tags": ["high_detail", "sharp_focus", "professional_product_photography", "8k", "studio_quality"]
+  }
+}

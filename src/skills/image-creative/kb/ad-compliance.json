@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "description": "⑲ Ad Compliance & Claims KB — platform ad policies and regulated claim language per category. Cross-cutting; consulted by Creative Strategy, Prompt Orchestration and Image Generation.",
+  "_fields": {
+    "platforms.<platform>.prohibited": "array of outright-banned visual/claim elements",
+    "platforms.<platform>.restricted": "{ <category>: array of conditional rules }",
+    "claim_rules.<category>.banned_phrases": "array of phrases that must not appear on-image",
+    "claim_rules.<category>.required_disclaimers": "array of disclaimers to add when a claim is made"
+  },
+  "platforms": {
+    "tiktok": {
+      "prohibited": ["misleading_before_after", "fake_countdown_timer"],
+      "restricted": { "supplements": ["no_disease_claims"] }
+    },
+    "instagram": {
+      "prohibited": ["misleading_before_after", "personal_attribute_targeting"],
+      "restricted": {}
+    },
+    "facebook": {
+      "prohibited": ["sensational_before_after", "personal_attribute_targeting"],
+      "restricted": { "supplements": ["no_disease_claims"] }
+    },
+    "shopee": {
+      "prohibited": ["fake_discount", "misleading_freebie"],
+      "restricted": {}
+    },
+    "lazada": {
+      "prohibited": ["fake_discount", "misleading_freebie"],
+      "restricted": {}
+    },
+    "youtube": {
+      "prohibited": ["misleading_thumbnail", "exaggerated_claims"],
+      "restricted": {}
+    },
+    "amazon": {
+      "prohibited": ["unverified_superlatives", "external_promo_urgency", "competitor_disparagement"],
+      "restricted": { "supplements": ["no_disease_claims"] }
+    },
+    "douyin": {
+      "prohibited": ["medical_efficacy_claims", "absolute_superlatives", "fake_countdown_timer"],
+      "restricted": { "supplements": ["no_disease_claims"] }
+    },
+    "kuaishou": {
+      "prohibited": ["medical_efficacy_claims", "absolute_superlatives"],
+      "restricted": {}
+    },
+    "shipinhao": {
+      "prohibited": ["medical_efficacy_claims", "absolute_superlatives"],
+      "restricted": {}
+    },
+    "xiaohongshu": {
+      "prohibited": ["exaggerated_review", "undisclosed_sponsorship", "medical_efficacy_claims"],
+      "restricted": {}
+    }
+  },
+  "claim_rules": {
+    "beauty_skincare": {
+      "banned_phrases": ["permanent results", "cures acne"],
+      "required_disclaimers": ["results may vary"]
+    }
+  }
+}

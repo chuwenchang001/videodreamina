@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "description": "⑱ QA Evaluation Rubric — score each generated image so the pipeline can accept/reject/regenerate. Mirrors product-understanding/evaluation.ts.",
+  "_fields": {
+    "rubric[].dimension": "scoring dimension key",
+    "rubric[].description": "what is being judged",
+    "rubric[].scale_1_5": "{ \"1\": worst-case meaning, \"5\": best-case meaning }",
+    "rubric[].weight": "relative weight (0..1, should sum ~1 across dimensions)",
+    "accept_threshold": "minimum weighted score (1..5) to accept an image"
+  },
+  "accept_threshold": 3.5,
+  "rubric": [
+    {
+      "dimension": "brand_fidelity",
+      "description": "Does the product look accurate to the source image (shape, color, logo)?",
+      "scale_1_5": { "1": "unrecognizable", "5": "pixel-faithful" },
+      "weight": 0.35
+    },
+    {
+      "dimension": "text_legibility",
+      "description": "Is any overlaid text readable and correctly spelled?",
+      "scale_1_5": { "1": "garbled", "5": "crisp and correct" },
+      "weight": 0.25
+    },
+    {
+      "dimension": "composition",
+      "description": "Is the layout balanced and on-brief for the angle/platform?",
+      "scale_1_5": { "1": "cluttered/off-brief", "5": "polished and on-brief" },
+      "weight": 0.25
+    },
+    {
+      "dimension": "artifact_free",
+      "description": "Free of visual artifacts (extra limbs, warped edges, noise)?",
+      "scale_1_5": { "1": "heavy artifacts", "5": "clean" },
+      "weight": 0.15
+    }
+  ]
+}

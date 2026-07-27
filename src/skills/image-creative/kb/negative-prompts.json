@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "description": "⑪ Negative Prompt KB — defects and brand-safety terms to exclude. Feeds Prompt Orchestration.",
+  "_fields": {
+    "negative.global": "array applied to every generation",
+    "negative.by_category": "{ <category>: array of category-specific negatives }",
+    "negative.brand_safety": "array of brand/legal-safety exclusions"
+  },
+  "negative": {
+    "global": ["blurry", "low_resolution", "distorted_proportions", "extra_fingers", "watermark", "jpeg_artifacts"],
+    "by_category": {
+      "beauty_skincare": ["unnatural_skin", "plastic_looking_skin"],
+      "food_beverage": ["unappetizing", "moldy", "dull_colors"]
+    },
+    "brand_safety": ["competitor_logos", "real_celebrity_likeness", "offensive_symbols"]
+  }
+}

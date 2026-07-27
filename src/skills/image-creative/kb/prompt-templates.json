@@ -1,0 +1,101 @@
+{
+  "version": "1.1",
+  "description": "⑨ Prompt Template Library — structured prompt skeletons per image_type × angle. Prompt Orchestration fills {placeholders}. Written as coherent natural-language art direction (gpt-image-2 follows descriptive sentences far better than comma-separated keyword lists).",
+  "_fields": {
+    "_placeholder_sources": "where each {placeholder} is resolved from",
+    "templates[].id": "stable key",
+    "templates[].image_type": "must match taxonomy.json -> image_types",
+    "templates[].angle": "must match taxonomy.json -> creative_angles",
+    "templates[].ratio": "target aspect ratio (also keyed in canvas-specs.json)",
+    "templates[].template": "positive prompt string with {placeholders}",
+    "templates[].required_inputs": "placeholder names the orchestrator must fill",
+    "templates[].style_refs": "default keys into visual-style-lexicon.json (can be overridden by strategy)"
+  },
+  "_placeholder_sources": {
+    "{product_description}": "Product Understanding summary (subject + key visual attributes)",
+    "{material}": "visual-attributes extraction_targets.material",
+    "{texture}": "visual-attributes extraction_targets.texture",
+    "{lighting}": "visual-style-lexicon.lighting",
+    "{composition}": "visual-style-lexicon.composition",
+    "{camera}": "visual-style-lexicon.camera",
+    "{background}": "visual-style-lexicon.background",
+    "{mood}": "visual-style-lexicon.mood",
+    "{color_palette}": "color-palettes.json palette hex/name",
+    "{cta_text}": "typography-cta.cta_copy_bank[lang]",
+    "{benefit}": "Strategy: the single benefit this image proves"
+  },
+  "templates": [
+    {
+      "id": "hero-product-focus-1x1",
+      "image_type": "hero_image",
+      "angle": "product_focus",
+      "ratio": "1:1",
+      "template": "A high-end studio product photograph of {product_description}. The product is the clear hero of the frame, captured {camera} on a {background} and lit with {lighting} so its {material} surface and {texture} texture read crisply with soft, natural shadows. {composition} composition, {mood} mood, color styling around {color_palette}. Photorealistic commercial e-commerce photography, true-to-life proportions and materials, sharp focus, premium finish.",
+      "required_inputs": ["product_description", "material", "texture", "camera", "composition", "lighting", "background", "mood", "color_palette"],
+      "style_refs": ["camera.product_three_quarter", "composition.centered_hero", "lighting.studio_softbox", "background.seamless_gradient"]
+    },
+    {
+      "id": "hero-aspirational-4x5",
+      "image_type": "hero_image",
+      "angle": "aspirational_lifestyle",
+      "ratio": "4:5",
+      "template": "An aspirational editorial lifestyle photograph featuring {product_description} placed naturally within {background}. Soft {lighting} and {camera} with a shallow depth of field keep the product in sharp focus while the surrounding scene tells a premium, desirable story. {mood} mood, refined color styling around {color_palette}. Magazine-grade advertising photography, photorealistic, elegant and uncluttered.",
+      "required_inputs": ["product_description", "background", "lighting", "camera", "mood", "color_palette"],
+      "style_refs": ["lighting.golden_hour", "camera.shallow_depth_of_field", "background.lifestyle_interior", "render_style.editorial"]
+    },
+    {
+      "id": "benefit-problem-solution-1x1",
+      "image_type": "benefit_image",
+      "angle": "problem_solution",
+      "ratio": "1:1",
+      "template": "A clean split-frame advertising image. On one side, the everyday problem the customer faces; on the other, {product_description} visibly delivering {benefit}. Balanced {composition}, bright even {lighting}, clear visual storytelling with breathing room for a short caption. Color styling around {color_palette}, {mood} and trustworthy, photorealistic and instantly readable at a glance.",
+      "required_inputs": ["product_description", "benefit", "lighting", "composition", "color_palette"],
+      "style_refs": ["composition.split_screen", "lighting.high_key", "render_style.catalog_clean"]
+    },
+    {
+      "id": "benefit-ingredient-focus-1x1",
+      "image_type": "benefit_image",
+      "angle": "ingredient_focus",
+      "ratio": "1:1",
+      "template": "An extreme close-up advertising macro of {product_description} with its key ingredient or active component visibly highlighted. {lighting} reveals the {texture} texture in rich, appetizing detail against {background}. Color styling around {color_palette}, premium and clean, photorealistic, with crisp focus on the hero detail.",
+      "required_inputs": ["product_description", "texture", "lighting", "background", "color_palette"],
+      "style_refs": ["camera.macro_shot", "lighting.soft_diffused", "background.textured_surface"]
+    },
+    {
+      "id": "comparison-superiority-1x1",
+      "image_type": "comparison_image",
+      "angle": "comparison_superiority",
+      "ratio": "1:1",
+      "template": "A side-by-side comparison advertising image: an ordinary alternative on one side versus {product_description} clearly proving {benefit} on the other. {composition} with a strong visual contrast and {lighting} that makes the difference obvious at a glance. Clean infographic styling, color around {color_palette}, photorealistic and easy to read.",
+      "required_inputs": ["product_description", "benefit", "composition", "lighting", "color_palette"],
+      "style_refs": ["composition.vs_layout", "lighting.high_key", "render_style.catalog_clean"]
+    },
+    {
+      "id": "social-proof-ugc-9x16",
+      "image_type": "social_proof_image",
+      "angle": "ugc_reaction",
+      "ratio": "9:16",
+      "template": "An authentic user-generated-style phone photo: a happy real customer holding and using {product_description} in a casual {background}, lit by natural window light. Candid, slightly imperfect framing like a genuine social post, warm {mood} mood, with space left for a rating or review overlay. Photorealistic, relatable and mobile-native — deliberately not studio-perfect.",
+      "required_inputs": ["product_description", "background", "mood"],
+      "style_refs": ["render_style.ugc_phone_photo", "lighting.natural_window_light", "background.lifestyle_interior"]
+    },
+    {
+      "id": "promotion-discount-urgency-9x16",
+      "image_type": "promotion_image",
+      "angle": "discount_urgency",
+      "ratio": "9:16",
+      "template": "A high-energy promotional advertising image of {product_description} in a bold marketplace sale layout, with prominent reserved space for a discount badge and {cta_text}. Punchy {lighting}, vibrant saturated color around {color_palette}, strong visual hierarchy, eye-catching and scroll-stopping. Photorealistic product, clean enough to overlay sale text legibly.",
+      "required_inputs": ["product_description", "cta_text", "lighting", "color_palette"],
+      "style_refs": ["color_grading.vibrant_saturated", "composition.grid_layout", "mood.urgent"]
+    },
+    {
+      "id": "promotion-viral-hook-9x16",
+      "image_type": "promotion_image",
+      "angle": "viral_hook",
+      "ratio": "9:16",
+      "template": "A scroll-stopping, social-native advertising image of {product_description} built around one unexpected, eye-catching visual hook. {camera}, bold off-center composition with space for a short punchy headline, {mood} mood, high contrast, color around {color_palette}. Photorealistic and designed to stop the thumb mid-scroll.",
+      "required_inputs": ["product_description", "camera", "mood", "color_palette"],
+      "style_refs": ["camera.extreme_closeup", "composition.diagonal_dynamic", "mood.energetic"]
+    }
+  ]
+}

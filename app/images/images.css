@@ -1,0 +1,212 @@
+/* ads.videodreamina.ai/images — 图片广告生成前端。样式作用域限定在 .ip 下。 */
+.ip {
+  --bg: #070a14;
+  --bg2: #0a0e1c;
+  --card: #121829;
+  --border: rgba(255, 255, 255, 0.08);
+  --border2: rgba(110, 130, 250, 0.32);
+  --text: #e9ecf5;
+  --muted: #969db6;
+  --faint: #6b7290;
+  --purple: #5b7cfa;
+  --purple2: #7d97ff;
+  --blue: #5b7cfa;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(1000px 520px at 50% -8%, rgba(91, 124, 250, 0.10), transparent 62%),
+    linear-gradient(180deg, var(--bg), var(--bg2) 40%, var(--bg));
+}
+.ip * { box-sizing: border-box; }
+.ip-container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.ip-header { border-bottom: 1px solid var(--border); }
+.ip-header .ip-container { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.ip-header-left { display: flex; align-items: center; gap: 18px; }
+.ip-logo { display: flex; align-items: center; gap: 9px; font-weight: 650; }
+.ip-logo .mark { color: #9db4ff; }
+.ip-nav a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 18px; }
+.ip-nav a:hover { color: var(--text); }
+
+.ip-hero { padding: 14px 0 12px; }
+.ip-hero h1 { margin: 0; font-size: 25px; font-weight: 650; letter-spacing: -0.4px; }
+.ip-hero p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+
+.ip-grid { display: grid; grid-template-columns: 1fr; gap: 22px; padding: 18px 0 60px; align-items: start; }
+@media (max-width: 900px) { .ip-grid { grid-template-columns: 1fr; } }
+
+.ip-card {
+  background: linear-gradient(180deg, rgba(22, 28, 48, 0.9), rgba(14, 18, 33, 0.9));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.ip-card h3 { margin: 0 0 14px; font-size: 16px; font-weight: 650; }
+
+.ip-field { margin-bottom: 15px; }
+.ip-label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+.ip-label .req { color: #ff3b3b; font-weight: 600; font-size: 15px; line-height: 1; }
+.ip-input, .ip-textarea {
+  width: 100%; background: rgba(8, 11, 20, 0.6); border: 1px solid var(--border);
+  border-radius: 11px; color: var(--text); padding: 11px 13px; font-size: 14px;
+  font-family: inherit; outline: none;
+}
+.ip-input:focus, .ip-textarea:focus { border-color: var(--border2); box-shadow: 0 0 0 3px rgba(91, 124, 250, 0.16); }
+.ip-textarea { resize: vertical; min-height: 64px; }
+
+/* 上传 */
+.ip-upload { display: flex; flex-wrap: wrap; gap: 9px; }
+/* Product Image:标签与上传区同一行,上传区(缩略图+添加)紧跟在标签右侧,不另起一行也不贴到最右 */
+.ip-field-img { display: flex; align-items: center; gap: 14px; }
+.ip-field-img .ip-label { margin-bottom: 0; flex: none; }
+.ip-field-img .ip-upload { flex: 0 1 auto; }
+.ip-thumb { position: relative; width: 46px; height: 46px; border-radius: 9px; overflow: hidden; border: 1px solid var(--border); }
+.ip-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ip-thumb-x { position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border: none; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 12px; cursor: pointer; display: grid; place-items: center; }
+.ip-thumb-x:hover { background: #ff3b3b; }
+.ip-upload-add { width: 46px; height: 46px; border-radius: 9px; border: 1px dashed var(--border2);
+  background: rgba(91, 124, 250, 0.06); color: var(--muted); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px; cursor: pointer; font-size: 8.5px; }
+.ip-upload-add .plus { font-size: 15px; color: #9db4ff; }
+.ip-thumb.primary::after { content: "主图"; position: absolute; bottom: 0; left: 0; right: 0; font-size: 9px;
+  text-align: center; background: rgba(91, 124, 250, 0.8); padding: 1px 0; }
+
+/* 自定义下拉(带 Logo) */
+.ip-dd { position: relative; }
+.ip-dd-btn { display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; }
+.ip-dd-btn.placeholder { color: rgba(154, 161, 187, 0.6); }
+.ip-dd-val { display: inline-flex; align-items: center; gap: 9px; }
+.ip-dd-val img { width: 18px; height: 18px; object-fit: contain; }
+.ip-dd-menu { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0; padding: 6px;
+  border-radius: 11px; border: 1px solid var(--border2); background: linear-gradient(180deg, #1a2138, #141a2c);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55); max-height: 300px; overflow-y: auto; }
+.ip-dd-group + .ip-dd-group { margin-top: 4px; border-top: 1px solid var(--border); padding-top: 4px; }
+.ip-dd-grouphead { padding: 7px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+  text-transform: uppercase; color: var(--muted); }
+.ip-dd-backdrop { position: fixed; inset: 0; z-index: 29; }
+.ip-dd-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: none;
+  border-radius: 8px; background: transparent; color: var(--text); font-size: 14px; cursor: pointer; }
+.ip-dd-item img { width: 18px; height: 18px; object-fit: contain; }
+.ip-dd-item:hover { background: rgba(91, 124, 250, 0.16); }
+.ip-dd-item.active { background: rgba(91, 124, 250, 0.18); }
+
+/* 分段/芯片 */
+.ip-seg { display: flex; gap: 8px; flex-wrap: wrap; }
+.ip-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: rgba(8, 11, 20, 0.5); color: var(--text); font-size: 13px;
+  font-weight: 400; font-family: inherit; cursor: pointer; }
+.ip-chip img { width: 18px; height: 13px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,0.12); }
+.ip-chip:hover { border-color: rgba(110, 130, 250, 0.4); }
+.ip-chip.active { border-color: var(--purple2); background: rgba(91, 124, 250, 0.16); box-shadow: 0 0 0 3px rgba(91, 124, 250, 0.14); }
+
+.ip-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* 平台+图片类型同一行:两列顶部对齐,避免下拉按钮被拉伸到与芯片列等高 */
+.ip-row-top { align-items: start; }
+/* 窄屏回退单列,避免拥挤 */
+@media (max-width: 560px) { .ip-row { grid-template-columns: 1fr; } }
+
+.ip-gen { width: 100%; margin-top: 6px; border: none; border-radius: 12px; padding: 14px;
+  font-size: 15px; font-weight: 650; color: #fff; cursor: pointer;
+  background: linear-gradient(135deg, var(--purple), var(--blue)); }
+.ip-gen:disabled { opacity: 0.6; cursor: not-allowed; }
+.ip-err { margin-top: 12px; padding: 10px 13px; border-radius: 10px; border: 1px solid rgba(255, 90, 90, 0.35);
+  background: rgba(255, 59, 59, 0.1); color: #ff9a9a; font-size: 13px; }
+
+/* 进度 */
+/* 促销输入(选了 Promotion 类型时出现) */
+.ip-promo { margin-top: 10px; }
+.ip-promo-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.ip-promo-f { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 130px; }
+.ip-promo-f > span { font-size: 12px; color: var(--faint); }
+.ip-promo-f input { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--panel, rgba(255,255,255,0.03)); color: var(--text); font-size: 13.5px; }
+.ip-promo-f input:focus { outline: none; border-color: var(--purple2); }
+.ip-promo-pct { position: relative; display: flex; align-items: center; }
+.ip-promo-pct input { padding-right: 52px; }
+.ip-promo-suffix { position: absolute; right: 10px; font-size: 12px; color: var(--faint); pointer-events: none; }
+
+.ip-steps { display: flex; flex-direction: column; gap: 9px; }
+.ip-step { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--faint); }
+.ip-step .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 11px; border: 1px solid var(--border); flex: none; }
+.ip-step-ic { font-size: 15px; line-height: 1; flex: none; opacity: 0.45; }
+.ip-step.active .ip-step-ic, .ip-step.done .ip-step-ic { opacity: 1; }
+.ip-step.active { color: var(--text); }
+.ip-step.active .dot { border-color: var(--purple2); background: rgba(91, 124, 250, 0.2); }
+.ip-step.done { color: var(--text); }
+.ip-step.done .dot { border-color: transparent; background: #34d399; color: #06281d; }
+.ip-spin { width: 11px; height: 11px; border: 2px solid rgba(255,255,255,0.25); border-top-color: #fff;
+  border-radius: 50%; animation: ipspin 0.8s linear infinite; }
+@keyframes ipspin { to { transform: rotate(360deg); } }
+
+/* 结果 */
+.ip-summary { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.ip-summary b { color: var(--text); }
+.ip-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(91, 124, 250, 0.16);
+  color: #9db4ff; font-size: 11px; margin: 2px 4px 2px 0; }
+.ip-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.ip-shot { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: rgba(8,11,20,0.5); }
+.ip-shot img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.ip-shot .cap { padding: 8px 10px; font-size: 11.5px; color: var(--muted); }
+.ip-shot .cap b { color: var(--text); }
+.ip-shot.err { padding: 14px; font-size: 12px; color: #ff9a9a; }
+.ip-empty { color: var(--faint); font-size: 13.5px; text-align: center; padding: 40px 0; }
+
+/* 商品理解 + 人群理解(可折叠) */
+.ip-understand { margin-top: 16px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.ip-uhead { width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 14px; background: rgba(8,11,20,0.5); color: var(--text); cursor: pointer;
+  font-size: 13.5px; font-weight: 600; border: none; }
+.ip-uhead:hover { background: rgba(120,90,255,0.08); }
+.ip-uchev { transition: transform 0.2s; color: var(--muted); }
+.ip-uhead.open .ip-uchev { transform: rotate(180deg); }
+.ip-ubody { padding: 6px 14px 14px; display: grid; gap: 18px; }
+.ip-ublock { display: grid; gap: 9px; }
+.ip-utitle { font-size: 12px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: #9db4ff; }
+.ip-usum { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.ip-urow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.ip-ulabel { flex: none; min-width: 124px; font-size: 12px; font-weight: 600; color: var(--text); }
+.ip-uconf { font-size: 11px; color: var(--faint); }
+.ip-ulist { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+@media (max-width: 560px) { .ip-ulabel { min-width: 100%; } }
+
+/* Recent tasks */
+.ip-refresh { border: 1px solid var(--border); background: rgba(8,11,20,0.5); color: var(--muted);
+  font-size: 12px; padding: 4px 10px; border-radius: 8px; cursor: pointer; }
+.ip-refresh:hover { color: var(--text); border-color: var(--border2); }
+.ip-recent { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.ip-ritem { display: flex; gap: 11px; align-items: center; text-align: left; padding: 9px; border-radius: 12px;
+  border: 1px solid var(--border); background: rgba(8,11,20,0.4); color: var(--text); cursor: pointer; }
+.ip-ritem:hover { border-color: var(--border2); background: rgba(120,90,255,0.08); }
+.ip-rthumb { position: relative; width: 52px; height: 52px; border-radius: 9px; overflow: hidden; flex: none;
+  background: rgba(255,255,255,0.04); display: grid; place-items: center; }
+.ip-rthumb img { width: 100%; height: 100%; object-fit: cover; }
+.ip-rthumb .ph { font-size: 20px; opacity: 0.5; }
+.ip-badge { position: absolute; bottom: 0; left: 0; right: 0; font-size: 8.5px; text-align: center;
+  padding: 1px 0; color: #fff; background: rgba(0,0,0,0.6); }
+.ip-badge.SUCCEEDED { background: rgba(52,211,153,0.85); color: #06281d; }
+.ip-badge.FAILED { background: rgba(255,59,59,0.85); }
+.ip-badge.RUNNING, .ip-badge.QUEUED, .ip-badge.PENDING { background: rgba(139,92,246,0.85); }
+.ip-ritem-wrap { position: relative; }
+.ip-ritem-wrap .ip-ritem { width: 100%; }
+.ip-rdel { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
+  border: none; cursor: pointer; display: grid; place-items: center; font-size: 13px; line-height: 1;
+  color: #fff; background: rgba(10, 12, 22, 0.55); opacity: 0; transition: opacity 0.15s, background 0.15s; }
+.ip-ritem-wrap:hover .ip-rdel { opacity: 1; }
+.ip-rdel:hover { background: rgba(255, 59, 59, 0.9); }
+.ip-rdel:disabled { opacity: 0.5; cursor: default; }
+.ip-rmeta { min-width: 0; flex: 1; }
+.ip-rtitle { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ip-rsub { font-size: 10.5px; color: var(--faint); margin-top: 3px; }
+.ip-rcaret { flex: none; font-size: 10px; color: var(--faint); margin-left: 4px; }
+.ip-ritem-wrap.open .ip-ritem { border-color: var(--border2); background: rgba(120,90,255,0.10); }
+
+/* Recent 任务内联详情:在 .ip-recent 网格里占满整行,展示在被点任务的下方 */
+.ip-rdetail { grid-column: 1 / -1; border: 1px solid var(--border2); border-radius: 12px;
+  background: rgba(8,11,20,0.5); padding: 14px 16px 16px; margin: -2px 0 6px; }
+.ip-rdetail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.ip-rdetail-head h4 { margin: 0; font-size: 14px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ip-rdetail-close { flex: none; font-size: 12px; color: #9db4ff; background: transparent; border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.ip-rdetail-close:hover { border-color: var(--border2); background: rgba(120,90,255,0.10); }

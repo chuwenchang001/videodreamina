@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "description": "⑬ Typography & Text-Overlay KB — fonts, per-platform overlay density and a CTA copy bank. Feeds Prompt Orchestration.",
+  "_fields": {
+    "fonts[]": "{ id, family, weights[], use_for } font choices",
+    "overlay_density": "{ <platform>: none|low|medium|high|very_high } (also mirrored in taxonomy.generation_rules)",
+    "cta_copy_bank": "{ <lang>: array of short CTA strings }"
+  },
+  "fonts": [
+    { "id": "display-bold", "family": "Inter", "weights": [700, 800], "use_for": "headlines_and_price" },
+    { "id": "body", "family": "Inter", "weights": [400, 600], "use_for": "supporting_text" }
+  ],
+  "overlay_density": {
+    "tiktok": "medium",
+    "instagram": "low",
+    "facebook": "high",
+    "shopee": "very_high",
+    "lazada": "very_high",
+    "youtube": "medium",
+    "amazon": "high",
+    "douyin": "medium",
+    "kuaishou": "medium",
+    "shipinhao": "low",
+    "xiaohongshu": "low"
+  },
+  "cta_copy_bank": {
+    "en": ["Shop Now", "Limited Offer", "Buy 1 Get 1", "Free Shipping"],
+    "zh": ["立即购买", "限时优惠", "买一送一", "包邮"],
+    "id": ["Beli Sekarang", "Promo Terbatas", "Beli 1 Gratis 1", "Gratis Ongkir"],
+    "th": ["ซื้อเลย", "ข้อเสนอจำกัด", "ซื้อ 1 แถม 1", "ส่งฟรี"],
+    "vi": ["Mua Ngay", "Ưu Đãi Có Hạn", "Mua 1 Tặng 1", "Miễn Phí Vận Chuyển"],
+    "ko": ["지금 구매", "한정 특가", "1+1 증정", "무료 배송"],
+    "ja": ["今すぐ購入", "期間限定", "1つ買うと1つ無料", "送料無料"],
+    "ms": ["Beli Sekarang", "Tawaran Terhad", "Beli 1 Percuma 1", "Penghantaran Percuma"]
+  }
+}

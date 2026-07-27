@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "description": "③ Audience Persona KB — demographic × psychographic personas mapped to triggers, objections and visual preferences. Feeds Audience Understanding.",
+  "_fields": {
+    "personas[].id": "stable kebab-case key",
+    "personas[].label": "human-readable name",
+    "personas[].demographics": "{ age_range, gender, region }",
+    "personas[].psychographics": "array of values/lifestyle traits",
+    "personas[].triggers": "array of motivational triggers to lean on",
+    "personas[].objections": "array of doubts/objections the creative must defuse",
+    "personas[].visual_preferences": "array of style cues this persona responds to",
+    "personas[].tone": "array of copy/voice tones"
+  },
+  "personas": [
+    {
+      "id": "female-25-34-self-reward",
+      "label": "Self-rewarding professional woman",
+      "demographics": { "age_range": "25-34", "gender": "female", "region": "sea" },
+      "psychographics": ["career_focused", "self_care", "quality_seeking"],
+      "triggers": ["self_reward", "beauty_upgrade", "efficiency"],
+      "objections": ["too_expensive", "will_it_actually_work"],
+      "visual_preferences": ["premium_clean", "aspirational_lifestyle"],
+      "tone": ["warm", "confident", "premium"]
+    }
+  ]
+}

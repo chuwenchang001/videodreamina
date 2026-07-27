@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "description": "⑫ Canvas / Aspect-ratio & Safe-zone specs — per ratio pixel size, target platforms and text safe zones. Feeds Prompt Orchestration → Image Generation.",
+  "_fields": {
+    "canvases[].ratio": "aspect ratio, e.g. 1:1",
+    "canvases[].pixel_size": "{ w, h } recommended output resolution",
+    "canvases[].platforms": "array of platform ids that prefer this ratio",
+    "canvases[].safe_zone_pct": "{ top, bottom, left, right } percentage margins kept clear of key text",
+    "canvases[].notes": "free-form guidance"
+  },
+  "canvases": [
+    {
+      "ratio": "1:1",
+      "pixel_size": { "w": 1080, "h": 1080 },
+      "platforms": ["facebook", "instagram", "amazon", "shopee", "lazada", "shipinhao", "xiaohongshu"],
+      "safe_zone_pct": { "top": 8, "bottom": 8, "left": 6, "right": 6 },
+      "notes": "Default feed square."
+    },
+    {
+      "ratio": "9:16",
+      "pixel_size": { "w": 1080, "h": 1920 },
+      "platforms": ["tiktok", "douyin", "kuaishou", "shipinhao", "instagram", "youtube", "shopee", "lazada"],
+      "safe_zone_pct": { "top": 14, "bottom": 20, "left": 6, "right": 6 },
+      "notes": "Full-screen vertical; keep top/bottom clear of platform UI and captions."
+    },
+    {
+      "ratio": "4:5",
+      "pixel_size": { "w": 1080, "h": 1350 },
+      "platforms": ["instagram", "facebook"],
+      "safe_zone_pct": { "top": 8, "bottom": 10, "left": 6, "right": 6 },
+      "notes": "Tall feed portrait; maximizes feed real estate."
+    },
+    {
+      "ratio": "16:9",
+      "pixel_size": { "w": 1920, "h": 1080 },
+      "platforms": ["youtube", "amazon"],
+      "safe_zone_pct": { "top": 8, "bottom": 12, "left": 6, "right": 6 },
+      "notes": "Landscape; thumbnail-friendly with bold title text."
+    },
+    {
+      "ratio": "3:4",
+      "pixel_size": { "w": 1080, "h": 1440 },
+      "platforms": ["xiaohongshu"],
+      "safe_zone_pct": { "top": 8, "bottom": 10, "left": 6, "right": 6 },
+      "notes": "RED note portrait; clean bright, keyword-friendly captions."
+    }
+  ]
+}

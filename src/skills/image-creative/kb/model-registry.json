@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "description": "⑯ Model Registry / Capability KB — image models available on BytePlus ModelArk (OpenAI-compatible). Feeds Image Generation. NOTE: confirm the exact dated model ids and pricing in the ModelArk console — suffixes like -2500xx change per release (cf. seed-2-0-pro-260328, dreamina-seedance-2-0-260128 in .env).",
+  "_fields": {
+    "api.base_url": "OpenAI-compatible endpoint base",
+    "api.path": "images endpoint",
+    "api.auth": "how the key is supplied",
+    "models[].id": "model id sent as `model` in the request",
+    "models[].vendor": "provider",
+    "models[].type": "text_to_image | image_to_image",
+    "models[].supported_ratios": "aspect ratios → map to a `size` via size_map",
+    "models[].size_map": "{ <ratio>: \"WxH\" } concrete sizes the API accepts",
+    "models[].max_resolution": "{ w, h }",
+    "models[].params": "default request params",
+    "models[].reference_image": "for image_to_image: how the product photo is passed",
+    "models[].price_per_image": "number; currency in api.notes",
+    "models[].rate_limit": "string description",
+    "models[].default": "true for the pipeline default per type",
+    "models[].notes": "free-form / verification reminders"
+  },
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "generations_path": "/images/generations",
+    "edits_path": "/images/edits",
+    "auth": "Authorization: Bearer ${IMAGE_API_KEY}",
+    "response": "base64 (b64_json) — GPT-image does not return URLs; decode and persist to TOS",
+    "notes": "OpenAI GPT-image. Separate endpoint/key from the ModelArk LLM. Env: IMAGE_BASE_URL / IMAGE_API_KEY / IMAGE_MODEL."
+  },
+  "models": [
+    {
+      "id": "gpt-image-2",
+      "vendor": "openai",
+      "type": "text_to_image",
+      "default": true,
+      "supported_ratios": ["1:1", "4:5", "3:4", "16:9", "9:16"],
+      "size_map": {
+        "1:1": "1024x1024",
+        "4:5": "1024x1536",
+        "3:4": "1024x1536",
+        "9:16": "1024x1536",
+        "16:9": "1536x1024"
+      },
+      "max_resolution": { "w": 1536, "h": 1536 },
+      "params": { "n": 1 },
+      "constraints": "Only sizes 1024x1024 / 1024x1536 / 1536x1024 (or auto). No negative_prompt, no response_format param.",
+      "price_per_image": 0,
+      "rate_limit": "per OpenAI account tier",
+      "notes": "Text-to-image via /images/generations when no product photo is supplied."
+    },
+    {
+      "id": "gpt-image-2",
+      "vendor": "openai",
+      "type": "image_to_image",
+      "default": true,
+      "supported_ratios": ["1:1", "4:5", "3:4", "16:9", "9:16"],
+      "size_map": {
+        "1:1": "1024x1024",
+        "4:5": "1024x1536",
+        "3:4": "1024x1536",
+        "9:16": "1024x1536",
+        "16:9": "1536x1024"
+      },
+      "max_resolution": { "w": 1536, "h": 1536 },
+      "params": { "n": 1 },
+      "reference_image": "Pass the uploaded product image to /images/edits (multipart `image`) so the ad keeps the real product's shape, color and logo. Primary path since users upload a Product Image.",
+      "constraints": "Image-to-image uses /images/edits (multipart). Same fixed sizes.",
+      "price_per_image": 0,
+      "rate_limit": "per OpenAI account tier",
+      "notes": "Preferred default — product-photo-driven generation preserves brand fidelity (see qa-rubric brand_fidelity)."
+    }
+  ]
+}
